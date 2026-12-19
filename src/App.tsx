@@ -30,9 +30,9 @@ export default function App() {
       <header className="nav">
         <a href="#top" className="logo" aria-label="Back to top">SR<span>.</span></a>
         <nav aria-label="Main">
+          <a href="#designs">Designs</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
-          <a href="#designs">Designs</a>
         </nav>
       </header>
 
@@ -57,6 +57,13 @@ export default function App() {
           </div>
         </section>
 
+        <section id="designs" className="section">
+          <div className="container">
+            <p className="eyebrow">Design Portfolio</p>
+            <h2>Publication & social media graphics</h2>
+          </div>
+          <Gallery designs={designs} />
+        </section>
 
         <section id="skills" className="container section">
           <p className="eyebrow">Skills</p>
@@ -87,14 +94,6 @@ export default function App() {
               Visit QueBite <span aria-hidden>↗</span>
             </a>
           </article>
-        </section>
-
-        <section id="designs" className="section">
-          <div className="container">
-            <p className="eyebrow">Design Portfolio</p>
-            <h2>Publication & social media graphics</h2>
-          </div>
-          <Gallery designs={designs} />
         </section>
       </main>
 
