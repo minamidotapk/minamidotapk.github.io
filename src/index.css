@@ -33,7 +33,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 1rem/1.65 Inter, system-ui, sans-serif;
+  font: 400 1rem/1.65 'Instrument Sans', system-ui, sans-serif;
+  font-size-adjust: from-font; /* fallback matches the web font's x-height while it loads */
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -83,7 +84,7 @@ body::before {
 h1,
 h2,
 h3 {
-  font-family: 'Space Grotesk', Inter, sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   line-height: 1.1;
   letter-spacing: -0.02em;
   margin: 0;
