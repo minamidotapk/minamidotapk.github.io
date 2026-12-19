@@ -3,7 +3,7 @@ import Layout from './Layout'
 import { lightDismiss } from './Gallery'
 
 type Credential = {
-  type: 'Award' | 'Certificate' | 'Credential'
+  type: 'Award' | 'Certificate'
   title: string
   issuer: string
   date?: string
@@ -11,9 +11,9 @@ type Credential = {
   url?: string // online verification link, if any
 }
 
-// Add entries here, newest first. A group shows a placeholder card until it has at least one.
+// Add entries here, newest first.
 const credentials: Credential[] = [
-  { type: 'Award', title: 'Provincial Champion', issuer: 'Philippine Start-Up Challenge', image: 'startup-challenge-champion' },
+  { type: 'Award', title: 'Provincial Champion', issuer: 'Philippine Start-Up Challenge', date: '2025', image: 'startup-challenge-champion' },
   { type: 'Award', title: 'Excellence in Leadership', issuer: 'Sci-Math Club · OMSU Mamburao Campus', date: 'Jun 2025', image: 'excellence-in-leadership-2025' },
   { type: 'Award', title: 'Most Outstanding Club of the Year: Sci-Math Club', issuer: 'OMSU Mamburao Campus', date: 'Jun 2025', image: 'most-outstanding-club-2025' },
   { type: 'Award', title: 'Resource Speaker, “Navigating in the Digital World”', issuer: 'Supreme Student Government · OMSU Mamburao Campus', date: 'Oct 2024', image: 'resource-speaker-2024' },
@@ -27,9 +27,8 @@ const credentials: Credential[] = [
 ]
 
 const groups = [
-  { type: 'Award', title: 'Awards', empty: 'Awards and recognitions will appear here.' },
-  { type: 'Certificate', title: 'Certificates', empty: 'Training, seminar and course certificates will appear here.' },
-  { type: 'Credential', title: 'Credentials', empty: 'Licenses and professional credentials will appear here.' },
+  { type: 'Award', title: 'Awards' },
+  { type: 'Certificate', title: 'Certificates' },
 ] as const
 
 type Entry = { role: string; org: string; when: string; place?: string; text?: string; skills?: string[] }
@@ -157,7 +156,7 @@ export default function About() {
 
       <section id="credentials" className="container section">
         <p className="eyebrow">Recognition</p>
-        <h2>Awards, certificates & credentials</h2>
+        <h2>Awards & certificates</h2>
         <div className="cred-groups">
           {groups.map((g) => {
             const items = credentials.filter((c) => c.type === g.type)
@@ -185,15 +184,6 @@ export default function About() {
                       )}
                     </li>
                   ))}
-                  {items.length === 0 && (
-                    <li className="cred card is-empty">
-                      <span className="cred-thumb skeleton" aria-hidden />
-                      <span className="badge">{g.type}</span>
-                      <span className="skeleton" aria-hidden />
-                      <span className="skeleton short" aria-hidden />
-                      <p>{g.empty}</p>
-                    </li>
-                  )}
                 </ul>
               </div>
             )
