@@ -35,20 +35,20 @@ const work: Entry[] = [
 const leadership: Entry[] = [
   {
     role: 'Public Information Officer',
-    org: 'Supreme Student Government · OMSC Mamburao Campus',
+    org: 'Supreme Student Government · OMSU Mamburao Campus',
     when: 'Aug 2025 – Jun 2026',
     text: 'Managed the creation and dissemination of official information, announcements and promotional materials for school activities and programs.',
     skills: ['Graphic Design', 'Layout Design'],
   },
   {
     role: 'Auditor',
-    org: 'Sci-Math Club · OMSC Mamburao Campus',
+    org: 'Sci-Math Club · OMSU Mamburao Campus',
     when: 'Aug 2025 – May 2026',
     skills: ['Financial Analysis', 'Financial Audits'],
   },
   {
     role: 'President',
-    org: 'Sci-Math Club · OMSC Mamburao Campus',
+    org: 'Sci-Math Club · OMSU Mamburao Campus',
     when: 'Sep 2024 – Aug 2025',
     text: 'Led the Sci-Math Club by overseeing organizational operations, officer performance and activity implementation.',
     skills: ['Program Management', 'Graphic Design'],
@@ -94,7 +94,7 @@ export default function About() {
           </h1>
           <p className="about-lead">
             I'm Shane Rey Nepomuceno, a developer and graphic designer who studied BS Information Technology at
-            Occidental Mindoro State College – Mamburao Campus.
+            Occidental Mindoro State University – Mamburao Campus.
           </p>
           <p className="about-lead">
             I build web apps like QueBite, and I design publication materials and social media graphics.
