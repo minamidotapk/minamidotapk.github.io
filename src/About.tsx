@@ -18,12 +18,6 @@ const groups = [
   { type: 'Credential', title: 'Credentials', empty: 'Licenses and professional credentials will appear here.' },
 ] as const
 
-const facts = [
-  { label: 'Course', value: 'BS Information Technology' },
-  { label: 'School', value: 'OMSC – Mamburao Campus' },
-  { label: 'Focus', value: 'Web Development & Graphic Design' },
-]
-
 type Entry = { role: string; org: string; when: string; place?: string; text?: string; skills?: string[] }
 
 // from LinkedIn, newest first
@@ -103,22 +97,10 @@ export default function About() {
             Occidental Mindoro State College – Mamburao Campus.
           </p>
           <p className="about-lead">
-            I build web apps like QueBite, and I design publication materials and social media graphics for campus
-            organizations.
+            I build web apps like QueBite, and I design publication materials and social media graphics.
           </p>
         </div>
         <img className="about-photo" src="profile.jpg" alt="Shane Rey Nepomuceno" width={800} height={1066} />
-      </section>
-
-      <section className="container">
-        <ul className="facts-row">
-          {facts.map((f) => (
-            <li key={f.label} className="card">
-              <span className="label">{f.label}</span>
-              <strong>{f.value}</strong>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="container section">

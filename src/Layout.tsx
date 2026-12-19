@@ -54,22 +54,22 @@ export default function Layout({ page, children }: { page: 'home' | 'about'; chi
           <h2>Let's work together</h2>
           <ul className="contacts">
             <li>
-              <a className="card" href="https://www.instagram.com/shane.riii/" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.instagram.com/shane.riii/" target="_blank" rel="noopener noreferrer">
                 <span>Instagram</span>@shane.riii
               </a>
             </li>
             <li>
-              <a className="card" href="https://www.facebook.com/shaneapk/" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.facebook.com/shaneapk/" target="_blank" rel="noopener noreferrer">
                 <span>Facebook</span>Shane Nepomuceno
               </a>
             </li>
             <li>
-              <a className="card" href="mailto:nepomucenoshanerey@gmail.com">
+              <a href="mailto:nepomucenoshanerey@gmail.com">
                 <span>Email</span>nepomucenoshanerey@gmail.com
               </a>
             </li>
             <li>
-              <a className="card" href="tel:+639958714009">
+              <a href="tel:+639958714009">
                 <span>Phone</span>0995 871 4009
               </a>
             </li>

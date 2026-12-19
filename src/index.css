@@ -635,28 +635,20 @@ img {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1.5rem 3.5rem;
 }
 
-/* sized to content so the email gets the room it needs */
-.contacts li {
-  flex: 1 1 auto;
-}
-
-.contacts .card {
+.contacts a {
   display: grid;
   gap: 0.2rem;
-  height: 100%;
-  padding: 1.1rem 1.3rem;
   font-weight: 500;
   text-decoration: none;
   overflow-wrap: break-word;
-  transition: border-color 0.25s, transform 0.25s;
+  transition: color 0.2s;
 }
 
-.contacts a.card:hover {
-  transform: translateY(-3px);
-  border-color: rgb(125 211 252 / 0.45);
+.contacts a:hover {
+  color: var(--blue);
 }
 
 .contacts span,
@@ -719,23 +711,12 @@ img {
   box-shadow: 0 30px 60px -30px rgb(56 189 248 / 0.55);
 }
 
-.facts-row,
 .cred-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   gap: 1rem;
-}
-
-.facts-row {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-}
-
-.facts-row li {
-  display: grid;
-  gap: 0.3rem;
-  padding: 1.2rem 1.4rem;
 }
 
 .duo {
