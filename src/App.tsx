@@ -23,6 +23,7 @@ const designs: Design[] = [
   { src: '11.jpg', title: 'Class Suspension Advisory' },
   { src: '12.jpg', title: 'STRASUC Olympics Gold Medalist' },
   { src: '13.jpg', title: 'Outreach Program — SALAMAT' },
+  { src: '14.jpg', title: 'Retreat 2026' },
 ]
 
 export default function App() {
@@ -65,7 +66,7 @@ export default function App() {
       <main id="top">
         <section className="hero container">
           <div className="hero-text">
-            <p className="eyebrow">BS Information Technology Graduate</p>
+            <p className="eyebrow">BS Information Technology</p>
             <h1>
               Shane Rey <span className="grad">Nepomuceno</span>
             </h1>
@@ -109,16 +110,28 @@ export default function App() {
           <p className="eyebrow">Projects</p>
           <h2>Featured work</h2>
           <article className="project card">
-            <div className="project-top">
-              <h3>QueBite</h3>
-              <span className="pill">Live</span>
-            </div>
-            <p>
-              Chatbot-based ordering and real-time delivery queue for food establishments in Mamburao.
-            </p>
-            <a className="btn primary" href="https://quebite.vercel.app/" target="_blank" rel="noopener noreferrer">
-              Visit QueBite <span aria-hidden>↗</span>
+            {/* same destination as the button, so kept out of the tab order and screen reader */}
+            <a className="project-shot" href="https://quebite.vercel.app/" target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden>
+              <span className="browser-bar">
+                <i />
+                <i />
+                <i />
+                <span>quebite.vercel.app</span>
+              </span>
+              <img src="projects/quebite.jpg" alt="" width={1440} height={900} loading="lazy" decoding="async" />
             </a>
+            <div>
+              <div className="project-top">
+                <h3>QueBite</h3>
+                <span className="pill">Live</span>
+              </div>
+              <p>
+                Chatbot-based ordering and real-time delivery queue for food establishments in Mamburao.
+              </p>
+              <a className="btn primary" href="https://quebite.vercel.app/" target="_blank" rel="noopener noreferrer">
+                Visit QueBite <span aria-hidden>↗</span>
+              </a>
+            </div>
           </article>
         </section>
       </main>

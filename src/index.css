@@ -351,7 +351,58 @@ img {
 .project {
   position: relative;
   overflow: hidden;
-  padding: clamp(1.5rem, 4vw, 2.5rem);
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  align-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+/* screenshot of the live landing page in a browser frame */
+.project-shot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  text-decoration: none;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 24px 60px -24px rgb(56 189 248 / 0.45);
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.project-shot:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 70px -24px rgb(56 189 248 / 0.6);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.55rem 0.8rem;
+  background: #0d1218;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.browser-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.22);
+}
+
+.browser-bar span {
+  margin-left: 0.6rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.project-shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
 }
 
 .project::after {
@@ -471,8 +522,6 @@ img {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 2px;
-  padding-inline: 1rem;
 }
 
 /* 10px dot, 24px hit area via transparent border */
@@ -489,7 +538,7 @@ img {
 }
 
 .markers button[aria-current='true'] {
-  width: 40px;
+  width: 32px;
   background: var(--grad) padding-box;
 }
 
@@ -629,6 +678,10 @@ img {
 @media (min-width: 820px) {
   .hero {
     grid-template-columns: 1.2fr 1fr;
+  }
+
+  .project {
+    grid-template-columns: 1.4fr 1fr;
   }
 }
 
