@@ -2,6 +2,13 @@ import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 
 
 export type Design = { src: string; title: string }
 
+// light-dismiss fallback where <dialog closedby> is unsupported (Safari)
+export const lightDismiss = (e: MouseEvent<HTMLDialogElement>) => {
+  if ('closedBy' in HTMLDialogElement.prototype || e.target !== e.currentTarget) return
+  const r = e.currentTarget.getBoundingClientRect()
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close()
+}
+
 export default function Gallery({ designs, start = 0 }: { designs: Design[]; start?: number }) {
   const total = designs.length
   const trackRef = useRef<HTMLDivElement>(null)
@@ -90,13 +97,6 @@ export default function Gallery({ designs, start = 0 }: { designs: Design[]; sta
 
   const show = (dir: number) => setView((v) => (v === null ? v : (v + dir + total) % total))
 
-  // light-dismiss fallback where <dialog closedby> is unsupported (Safari)
-  const onDialogClick = (e: MouseEvent<HTMLDialogElement>) => {
-    if ('closedBy' in HTMLDialogElement.prototype || e.target !== e.currentTarget) return
-    const r = e.currentTarget.getBoundingClientRect()
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close()
-  }
-
   const onSwipeEnd = (e: PointerEvent) => {
     const dx = e.clientX - swipeX.current
     if (Math.abs(dx) > 50) show(dx < 0 ? 1 : -1)
@@ -151,7 +151,7 @@ export default function Gallery({ designs, start = 0 }: { designs: Design[]; sta
         aria-label={current?.title ?? 'Design viewer'}
         {...({ closedby: 'any' } as object)}
         onClose={() => setView(null)}
-        onClick={onDialogClick}
+        onClick={lightDismiss}
         onKeyDown={(e) => {
           if (e.key === 'ArrowLeft') show(-1)
           if (e.key === 'ArrowRight') show(1)

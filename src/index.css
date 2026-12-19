@@ -594,6 +594,7 @@ img {
 .lb-count {
   color: var(--muted);
   font-size: 0.85rem;
+  text-align: center;
 }
 
 .lightbox .close,
@@ -809,8 +810,32 @@ img {
 
 .cred-groups {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
+  gap: 2.5rem;
+}
+
+.cred-groups .cred-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+}
+
+.cred-shot {
+  all: unset;
+  display: block;
+  cursor: zoom-in;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cred-shot:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.cred-shot img {
+  transition: transform 0.4s ease;
+}
+
+.cred-shot:hover img {
+  transform: scale(1.04);
 }
 
 .cred-groups h3 {
@@ -854,11 +879,6 @@ img {
 .cred.is-empty {
   border-style: dashed;
   border-color: rgb(255 255 255 / 0.16);
-}
-
-/* two lines' room so the three placeholder cards line up */
-.cred.is-empty p {
-  min-height: 3.3em;
 }
 
 .badge {

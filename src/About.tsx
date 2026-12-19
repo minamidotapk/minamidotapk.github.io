@@ -1,16 +1,30 @@
+import { useEffect, useRef, useState } from 'react'
 import Layout from './Layout'
+import { lightDismiss } from './Gallery'
 
 type Credential = {
   type: 'Award' | 'Certificate' | 'Credential'
   title: string
   issuer: string
-  date: string
-  image?: string // e.g. 'credentials/my-certificate.jpg' inside public/
+  date?: string
+  image?: string // slug: public/credentials/<slug>.jpg plus a <slug>-sm.jpg thumbnail
   url?: string // online verification link, if any
 }
 
-// Add entries here. A group shows a placeholder card until it has at least one.
-const credentials: Credential[] = []
+// Add entries here, newest first. A group shows a placeholder card until it has at least one.
+const credentials: Credential[] = [
+  { type: 'Award', title: 'Provincial Champion', issuer: 'Philippine Start-Up Challenge', image: 'startup-challenge-champion' },
+  { type: 'Award', title: 'Excellence in Leadership', issuer: 'Sci-Math Club · OMSU Mamburao Campus', date: 'Jun 2025', image: 'excellence-in-leadership-2025' },
+  { type: 'Award', title: 'Most Outstanding Club of the Year: Sci-Math Club', issuer: 'OMSU Mamburao Campus', date: 'Jun 2025', image: 'most-outstanding-club-2025' },
+  { type: 'Award', title: 'Resource Speaker, “Navigating in the Digital World”', issuer: 'Supreme Student Government · OMSU Mamburao Campus', date: 'Oct 2024', image: 'resource-speaker-2024' },
+  { type: 'Award', title: 'Programmer of the Department, AY 2023–2024', issuer: 'BSIT Department · OMSU Mamburao Campus', date: 'Jun 2024', image: 'programmer-2024' },
+  { type: 'Award', title: 'Student Leader, CWTS-NSTP', issuer: 'NSTP · OMSU Mamburao Campus', date: 'May 2023', image: 'cwts-student-leader-2023' },
+  { type: 'Certificate', title: 'Cyber Defense Exercise Challenge, TRON 2026 Qualifier', issuer: '2nd Infantry Division, Philippine Army', date: 'Nov 2025', image: 'tron-2026-cyber-defense' },
+  { type: 'Certificate', title: '2025 MIMAROPA HackforGov Competition', issuer: 'DICT MIMAROPA · CERT-PH', date: 'Oct 2025', image: 'hackforgov-2025' },
+  { type: 'Certificate', title: '26th Annual Young Leaders Congress', issuer: 'Supreme Student Government Federation · OMSU', date: 'May 2025', image: 'young-leaders-congress-2025' },
+  { type: 'Certificate', title: 'Municipal Youth Leadership Summit 2024', issuer: 'LGU Mamburao · 76th Infantry Battalion, PA', date: 'Oct 2024', image: 'youth-leadership-summit-2024' },
+  { type: 'Certificate', title: 'Peer Facilitators’ Training Program', issuer: 'Guidance and Testing Center · OMSU Mamburao Campus', date: 'Mar 2023', image: 'peer-facilitators-2023' },
+]
 
 const groups = [
   { type: 'Award', title: 'Awards', empty: 'Awards and recognitions will appear here.' },
@@ -79,11 +93,19 @@ function Timeline({ items }: { items: Entry[] }) {
 }
 
 const crafts = [
-  { title: 'Development', text: 'Web apps from database to interface.', icons: ['react-original', 'postgresql-original', 'csharp-original'] },
+  { title: 'Development', text: 'Web, mobile and desktop apps, from database to interface.', icons: ['react-original', 'postgresql-original', 'csharp-original'] },
   { title: 'Graphic Design', text: 'Posters, pubmats and social media graphics.', icons: ['canva-original', 'photoshop-original'] },
 ]
 
 export default function About() {
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const [view, setView] = useState<Credential | null>(null)
+
+  useEffect(() => {
+    const d = dialogRef.current!
+    if (view && !d.open) d.showModal()
+  }, [view])
+
   return (
     <Layout page="about">
       <section className="about-hero container">
@@ -93,11 +115,11 @@ export default function About() {
             Hi, I'm <span className="grad">Shane</span>.
           </h1>
           <p className="about-lead">
-            I'm Shane Rey Nepomuceno, a developer and graphic designer who studied BS Information Technology at
-            Occidental Mindoro State University – Mamburao Campus.
+            I'm Shane Rey Tamboong Nepomuceno from Mamburao, Occidental Mindoro, a developer and graphic designer who
+            studied BS in Information Technology at Occidental Mindoro State University – Mamburao Campus.
           </p>
           <p className="about-lead">
-            I build web apps like QueBite, and I design publication materials and social media graphics.
+            I build web, mobile, and desktop apps, and I design publication materials and social media graphics.
           </p>
         </div>
         <img className="about-photo" src="profile.jpg" alt="Shane Rey Nepomuceno" width={800} height={1066} />
@@ -146,14 +168,15 @@ export default function About() {
                   {items.map((c) => (
                     <li key={c.title} className="cred card">
                       {c.image && (
-                        <a href={c.image} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden>
-                          <img src={c.image} alt="" loading="lazy" />
-                        </a>
+                        <button type="button" className="cred-shot" onClick={() => setView(c)}>
+                          <img src={`credentials/${c.image}-sm.jpg`} alt={`View ${c.title}`} loading="lazy" decoding="async" />
+                        </button>
                       )}
                       <span className="badge">{c.type}</span>
                       <h4>{c.title}</h4>
                       <p>
-                        {c.issuer} · {c.date}
+                        {c.issuer}
+                        {c.date && ` · ${c.date}`}
                       </p>
                       {c.url && (
                         <a href={c.url} target="_blank" rel="noopener noreferrer">
@@ -177,6 +200,29 @@ export default function About() {
           })}
         </div>
       </section>
+
+      <dialog
+        ref={dialogRef}
+        className="lightbox"
+        aria-label={view?.title ?? 'Certificate viewer'}
+        {...({ closedby: 'any' } as object)}
+        onClose={() => setView(null)}
+        onClick={lightDismiss}
+      >
+        {view && (
+          <>
+            <form method="dialog">
+              <button className="round close" aria-label="Close">✕</button>
+            </form>
+            <figure>
+              <img src={`credentials/${view.image}.jpg`} alt={view.title} />
+              <figcaption className="lb-count">
+                {view.title} · {view.issuer}
+              </figcaption>
+            </figure>
+          </>
+        )}
+      </dialog>
     </Layout>
   )
 }
