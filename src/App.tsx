@@ -30,7 +30,6 @@ export default function App() {
       <header className="nav">
         <a href="#top" className="logo" aria-label="Back to top">SR<span>.</span></a>
         <nav aria-label="Main">
-          <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
           <a href="#designs">Designs</a>
@@ -58,22 +57,6 @@ export default function App() {
           </div>
         </section>
 
-        <section id="about" className="container section">
-          <p className="eyebrow">About</p>
-          <h2>Code and design, both sides of the screen.</h2>
-          <div className="about-grid">
-            <p>
-              I'm a Bachelor of Science in Information Technology graduate of Occidental Mindoro State College –
-              Mamburao Campus. I work across full-stack development and graphic design, so I can take an idea from
-              database to the poster that promotes it.
-            </p>
-            <ul className="facts">
-              <li><strong>Public Information Officer</strong><span>Supreme Student Government</span></li>
-              <li><strong>President</strong><span>Sci-Math Club</span></li>
-              <li><strong>BSIT Graduate</strong><span>OMSC Mamburao Campus</span></li>
-            </ul>
-          </div>
-        </section>
 
         <section id="skills" className="container section">
           <p className="eyebrow">Skills</p>
@@ -110,7 +93,6 @@ export default function App() {
           <div className="container">
             <p className="eyebrow">Design Portfolio</p>
             <h2>Publication & social media graphics</h2>
-            <p className="muted">Made for the Supreme Student Government, OMSC Mamburao Campus. Tap any design to view it full size.</p>
           </div>
           <Gallery designs={designs} />
         </section>

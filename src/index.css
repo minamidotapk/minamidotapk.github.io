@@ -98,10 +98,6 @@ img {
   color: var(--blue);
 }
 
-.muted {
-  color: var(--muted);
-  margin-top: -0.75rem;
-}
 
 .grad {
   background: var(--grad);
@@ -287,39 +283,6 @@ img {
   object-fit: cover;
   border-radius: calc(var(--radius) + 8px);
   border: 1px solid rgb(255 255 255 / 0.2);
-}
-
-/* ---------- about ---------- */
-.about-grid {
-  display: grid;
-  gap: 2rem;
-}
-
-.about-grid > p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 1.08rem;
-}
-
-.facts {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-
-.facts li {
-  display: grid;
-  padding: 1rem 1.25rem;
-  border-left: 2px solid var(--blue);
-  background: var(--surface);
-  border-radius: 0 12px 12px 0;
-}
-
-.facts span {
-  color: var(--muted);
-  font-size: 0.9rem;
 }
 
 /* ---------- skills ---------- */
@@ -593,11 +556,6 @@ img {
 @media (min-width: 820px) {
   .hero {
     grid-template-columns: 1.2fr 1fr;
-  }
-
-  .about-grid {
-    grid-template-columns: 1.3fr 1fr;
-    gap: 3rem;
   }
 }
 
