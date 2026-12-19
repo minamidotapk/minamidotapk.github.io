@@ -84,7 +84,8 @@ body::before {
 h1,
 h2,
 h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: Archivo, sans-serif;
+  font-stretch: semi-expanded;
   line-height: 1.1;
   letter-spacing: -0.02em;
   margin: 0;
@@ -170,7 +171,11 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font: 600 1.1rem 'Space Grotesk', sans-serif;
+  /* longhands: lightningcss folds font-stretch into an invalid `font` shorthand */
+  font-family: Archivo, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-stretch: semi-expanded;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -285,7 +290,7 @@ img {
 }
 
 .role {
-  font: 500 clamp(1.05rem, 3vw, 1.35rem) 'Space Grotesk', sans-serif;
+  font: 500 clamp(1.05rem, 3vw, 1.35rem) Archivo, sans-serif;
   margin: 0 0 2rem;
 }
 
@@ -860,7 +865,7 @@ img {
 
 .cred h4 {
   margin: 0;
-  font: 600 1.05rem 'Space Grotesk', sans-serif;
+  font: 600 1.05rem Archivo, sans-serif;
 }
 
 .cred p {
