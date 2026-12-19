@@ -55,7 +55,10 @@ export default function App() {
     <>
       <div ref={spot} className="bg-spot" aria-hidden />
       <header className="nav">
-        <a href="#top" className="logo" aria-label="Back to top">SR<span>.</span></a>
+        <a href="#top" className="logo">
+          <img src="logo.svg" alt="" width={34} height={34} />
+          <span>Shane Rey</span>
+        </a>
         <nav aria-label="Main">
           <a href="#designs">Designs</a>
           <a href="#skills">Skills</a>

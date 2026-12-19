@@ -166,12 +166,12 @@ img {
 }
 
 .logo {
-  font: 700 1.35rem 'Space Grotesk', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 600 1.1rem 'Space Grotesk', sans-serif;
   text-decoration: none;
-}
-
-.logo span {
-  color: var(--blue);
+  white-space: nowrap;
 }
 
 .nav nav {
