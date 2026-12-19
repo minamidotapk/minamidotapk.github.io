@@ -24,15 +24,65 @@ const facts = [
   { label: 'Focus', value: 'Web Development & Graphic Design' },
 ]
 
-const roles: { role: string; org: string; when?: string; text?: string }[] = [
+type Entry = { role: string; org: string; when: string; place?: string; text?: string; skills?: string[] }
+
+// from LinkedIn, newest first
+const work: Entry[] = [
+  {
+    role: 'Junior Web Designer',
+    org: 'Meddgen – IT Solutions · Part-time',
+    when: 'Dec 2024 – Apr 2025',
+    place: 'Mamburao, Mimaropa · On-site',
+    text: 'Started with a week of market research, then worked as a Junior Web Designer and Web Developer creating website designs for projects centered on incontinence products.',
+    skills: ['Web Development', 'Web Design'],
+  },
+]
+
+const leadership: Entry[] = [
   {
     role: 'Public Information Officer',
     org: 'Supreme Student Government · OMSC Mamburao Campus',
-    when: 'A.Y. 2025–2026',
-    text: 'Designed publication materials and social media graphics for campus events, advisories and outreach programs.',
+    when: 'Aug 2025 – Jun 2026',
+    text: 'Managed the creation and dissemination of official information, announcements and promotional materials for school activities and programs.',
+    skills: ['Graphic Design', 'Layout Design'],
   },
-  { role: 'President', org: 'Sci-Math Club · OMSC Mamburao Campus' },
+  {
+    role: 'Auditor',
+    org: 'Sci-Math Club · OMSC Mamburao Campus',
+    when: 'Aug 2025 – May 2026',
+    skills: ['Financial Analysis', 'Financial Audits'],
+  },
+  {
+    role: 'President',
+    org: 'Sci-Math Club · OMSC Mamburao Campus',
+    when: 'Sep 2024 – Aug 2025',
+    text: 'Led the Sci-Math Club by overseeing organizational operations, officer performance and activity implementation.',
+    skills: ['Program Management', 'Graphic Design'],
+  },
 ]
+
+function Timeline({ items }: { items: Entry[] }) {
+  return (
+    <ol className="timeline">
+      {items.map((r) => (
+        <li key={r.role + r.when}>
+          <span className="label">{r.when}</span>
+          <h3>{r.role}</h3>
+          <p className="org">{r.org}</p>
+          {r.place && <p className="place">{r.place}</p>}
+          {r.text && <p>{r.text}</p>}
+          {r.skills && (
+            <ul className="chips" aria-label="Skills">
+              {r.skills.map((k) => (
+                <li key={k}>{k}</li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ol>
+  )
+}
 
 const crafts = [
   { title: 'Development', text: 'Web apps from database to interface.', icons: ['react-original', 'postgresql-original', 'csharp-original'] },
@@ -89,19 +139,16 @@ export default function About() {
         </div>
       </section>
 
-      <section className="container section">
+      <section id="experience" className="container section">
+        <p className="eyebrow">Experience</p>
+        <h2>Work experience</h2>
+        <Timeline items={work} />
+      </section>
+
+      <section id="leadership" className="container section">
         <p className="eyebrow">Leadership</p>
         <h2>Campus involvement</h2>
-        <ol className="timeline">
-          {roles.map((r) => (
-            <li key={r.role}>
-              {r.when && <span className="label">{r.when}</span>}
-              <h3>{r.role}</h3>
-              <p className="org">{r.org}</p>
-              {r.text && <p>{r.text}</p>}
-            </li>
-          ))}
-        </ol>
+        <Timeline items={leadership} />
       </section>
 
       <section id="credentials" className="container section">
