@@ -52,6 +52,34 @@ body::before {
   mask-image: linear-gradient(#000 0%, #000 60%, transparent 100%);
 }
 
+@property --spot-size {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* brighter copy of the grid + glow, revealed only around the mouse pointer */
+.bg-spot {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgb(125 211 252 / 0.18) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgb(125 211 252 / 0.18) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(rgb(56 189 248 / 0.12), rgb(56 189 248 / 0.12));
+  mask-image: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #000, transparent var(--spot-size, 0px));
+  mask-repeat: no-repeat;
+  transition: --spot-size 0.35s ease-out;
+}
+
+/* mouse only: on touch, :hover sticks after a tap */
+@media (hover: hover) {
+  html:hover .bg-spot {
+    --spot-size: 340px;
+  }
+}
+
 h1,
 h2,
 h3 {
@@ -534,21 +562,66 @@ img {
 
 /* ---------- footer ---------- */
 .footer {
+  padding-top: clamp(3rem, 8vw, 5rem);
+  border-top: 1px solid var(--border);
+  background: linear-gradient(rgb(56 189 248 / 0.05), transparent 70%);
+}
+
+.contacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* sized to content so the email gets the room it needs */
+.contacts li {
+  flex: 1 1 auto;
+}
+
+.contacts .card {
+  display: grid;
+  gap: 0.2rem;
+  height: 100%;
+  padding: 1.1rem 1.3rem;
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  transition: border-color 0.25s, transform 0.25s;
+}
+
+.contacts a.card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(125 211 252 / 0.45);
+}
+
+.contacts span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.footer-bottom {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
-  padding-block: 2rem;
+  margin-top: 3rem;
+  padding-block: 1.5rem;
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 0.9rem;
 }
 
-.footer p {
+.footer-bottom p {
   margin: 0;
 }
 
-.footer a {
+.footer-bottom a {
   text-decoration: none;
 }
 
