@@ -144,9 +144,9 @@ export default function App() {
               </a>
             </li>
             <li>
-              <div className="card">
+              <a className="card" href="https://www.facebook.com/shaneapk/" target="_blank" rel="noopener noreferrer">
                 <span>Facebook</span>Shane Nepomuceno
-              </div>
+              </a>
             </li>
             <li>
               <a className="card" href="mailto:nepomucenoshanerey@gmail.com">
