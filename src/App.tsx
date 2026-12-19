@@ -71,9 +71,6 @@ export default function App() {
               Shane Rey <span className="grad">Nepomuceno</span>
             </h1>
             <p className="role">Developer <i aria-hidden>/</i> Graphic Designer</p>
-            <p className="lead">
-              I build web apps that solve real problems and design visuals that get people to show up.
-            </p>
             <div className="cta">
               <a className="btn primary" href="#projects">View Projects</a>
               <a className="btn ghost" href="#designs">See Designs</a>

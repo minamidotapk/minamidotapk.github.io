@@ -266,19 +266,13 @@ img {
 
 .role {
   font: 500 clamp(1.05rem, 3vw, 1.35rem) 'Space Grotesk', sans-serif;
-  margin: 0 0 1rem;
+  margin: 0 0 2rem;
 }
 
 .role i {
   font-style: normal;
   color: var(--blue);
   margin-inline: 0.35rem;
-}
-
-.lead {
-  color: var(--muted);
-  max-width: 34rem;
-  margin: 0 0 2rem;
 }
 
 .cta {
