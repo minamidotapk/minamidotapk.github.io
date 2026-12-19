@@ -86,7 +86,7 @@ export default function App() {
             <p className="eyebrow">Design Portfolio</p>
             <h2>Publication & social media graphics</h2>
           </div>
-          <Gallery designs={designs} />
+          <Gallery designs={designs} start={6} />
         </section>
 
         <section id="skills" className="container section">

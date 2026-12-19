@@ -2,17 +2,17 @@ import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 
 
 export type Design = { src: string; title: string }
 
-export default function Gallery({ designs }: { designs: Design[] }) {
+export default function Gallery({ designs, start = 0 }: { designs: Design[]; start?: number }) {
   const total = designs.length
   const trackRef = useRef<HTMLDivElement>(null)
   const prevRef = useRef<HTMLButtonElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const pending = useRef<number | null>(null) // slide a button click is scrolling to
-  const settledRef = useRef(0)
+  const settledRef = useRef(start)
   const swipeX = useRef(0)
-  const [active, setActive] = useState(0)
-  const [settled, setSettled] = useState(0)
+  const [active, setActive] = useState(start)
+  const [settled, setSettled] = useState(start)
   const [status, setStatus] = useState('')
   const [view, setView] = useState<number | null>(null)
 
@@ -77,6 +77,11 @@ export default function Gallery({ designs }: { designs: Design[] }) {
       clearTimeout(timer)
     }
   }, [designs, total])
+
+  // open centered on the start slide; 'instant' overrides the CSS smooth scrolling for this jump
+  useEffect(() => {
+    trackRef.current!.scrollBy({ left: offsetOf(start), behavior: 'instant' })
+  }, [start])
 
   useEffect(() => {
     const d = dialogRef.current!
